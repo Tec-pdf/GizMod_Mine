@@ -7,11 +7,11 @@ import java.util.Set;
 
 public final class ChalkClientCache {
     private static final Map<FaceKey, byte[]> FACES = new HashMap<>();
-    private static final Map<FaceKey, Set<FaceKey>> BY_CHUNK = new HashMap<>();
+    private static final Map<Long, Set<FaceKey>> BY_CHUNK = new HashMap<>();
 
     private ChalkClientCache(){}
 
-    private static void put(FaceKey key, byte[] pixels){
+    public static void put(FaceKey key, byte[] pixels){
         if(pixels.length != ChalkPixel.COUNT) return;
         FACES.put(key, pixels);
         BY_CHUNK.computeIfAbsent(key.chunk(), c -> new HashSet<>()).add(key);
