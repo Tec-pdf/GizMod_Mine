@@ -28,6 +28,11 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.slf4j.Logger;
+import org.gizmod.recipe.ModRecipes;
+import org.gizmod.network.ChalkNetwork;
+import org.gizmod.registry.ModItems;
+import org.gizmod.registry.ModMenus;
+import org.gizmod.registry.ModTabs;
 
 // The value here should match an entry in the META-INF/mods.toml file
 @Mod(Gizmod.MODID)
@@ -60,6 +65,8 @@ public class Gizmod {
     public Gizmod() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
+        ChalkNetwork.register();
+
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
@@ -75,6 +82,11 @@ public class Gizmod {
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
+
+        ModItems.ITEMS.register(modEventBus);
+        ModMenus.MENUS.register(modEventBus);
+        ModRecipes.SERIALIZERS.register(modEventBus);
+        ModTabs.TABS.register(modEventBus);
 
         // Register our mod's ForgeConfigSpec so that Forge can create and load the config file for us
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
