@@ -19,7 +19,7 @@ public record DrawPacket(BlockPos pos, Direction face, InteractionHand hand, int
         buf.writeEnum(msg.face);
         buf.writeEnum(msg.hand);
         buf.writeVarIntArray(msg.pixels);
-        buf.writeVarIntArray(msg.pixels);
+        buf.writeVarIntArray(msg.palette);
     }
 
     public static DrawPacket decode(FriendlyByteBuf buf){
